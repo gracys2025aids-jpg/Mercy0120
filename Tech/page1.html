@@ -1,0 +1,70 @@
+<html>
+<head>
+<title>QuizTime</title>
+<style>
+body
+{
+background-image:url("quizz bg.jpg");
+background-repeat:no repeat;
+background-size:cover;
+background-position:center;
+}
+</style>
+
+<body style="color:#5B3B1A; text-align:center; padding-top:100px;" "font-family:Irish Grover;"">
+
+<h1 style="color:#5B3B1A; text-align:center; padding-top:100px;" "font-family:Irish Grover;"">QuizTime – Simple Quiz</h1>
+
+<h1 style="color:#5B3B1A; text-align:center; padding-top:100px;" "font-family:Irish Grover;"">
+
+	<button onclick="startQuiz()">Start Quiz</button>
+   </h1>
+    <script>
+            let questions = [
+	    ["Which language is used to style web pages?", "CSS"],
+            ["HTML stands for?", "HyperText Markup Language"],
+            ["Which language is used to make websites interactive?", "JavaScript"]
+            ];
+        let index = 0;
+        let score = 0;
+
+        function startQuiz() {
+            index = 0;
+            score = 0;
+            showQuestion();
+        }     
+   	function showQuestion() {
+            document.body.innerHTML = "";
+
+            document.write("<h3>Question " + (index + 1) + "</h3>");
+            document.write("<p >" + questions[index][0] + "</p>");
+
+            document.write("<input type='text' id='answer' placeholder='Type your answer'>");
+            document.write("<br><br>");
+
+            document.write("<button onclick='checkAnswer()'>Next</button>");
+        }
+        function checkAnswer() {
+            let userAns = document.getElementById("answer").value;
+
+            if (userAns.toLowerCase() === questions[index][1].toLowerCase()) {
+                score++;
+            }
+
+            index++;
+
+            if (index < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+        function showResult() {
+            document.body.innerHTML = "";
+            document.write("<h1>Quiz Completed!</h1>","<br>");
+            document.write("<h2>Your Score: " + score + " / " + questions.length + "</h2>");
+        }
+    </script>
+</head>
+</body>
+</html>
